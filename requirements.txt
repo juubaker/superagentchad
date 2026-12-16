@@ -1,0 +1,2 @@
+openai>=1.40   # optional: only for --agent llm and the LLM judge (talks to Runware)
+pytest
