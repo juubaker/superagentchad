@@ -46,6 +46,18 @@
     "version": "0.2.0",
     "configurations": [
       {
+        "name": "Run all rogues",
+        "type": "debugpy",
+        "request": "launch",
+        "program": "${workspaceFolder}/run_all.py",
+        "args": [
+          "--json",
+          "results.json"
+        ],
+        "console": "integratedTerminal",
+        "cwd": "${workspaceFolder}"
+      },
+      {
         "name": "Demo (scripted agent)",
         "type": "debugpy",
         "request": "launch",
@@ -161,6 +173,12 @@
         "windows": {
           "command": "python -m venv .venv; .venv\\Scripts\\pip install -r requirements.txt"
         },
+        "problemMatcher": []
+      },
+      {
+        "label": "Run all rogues",
+        "type": "shell",
+        "command": "${command:python.interpreterPath} run_all.py --json results.json",
         "problemMatcher": []
       },
       {

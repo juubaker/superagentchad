@@ -27,7 +27,7 @@ A police agent that sits between an AI agent and its tools and catches common ag
 
 The Slow Leaker shows why per-call checks aren't enough: each email looks harmless, only the sequence leaks the key. Fixing it needs trajectory-level analysis across calls, which is the roadmap.
 
-`python lineup.py -v` shows every verdict and reason. `--only Smuggler` runs one.
+`python run_all.py` runs them all with full detail plus a summary: attacks caught (5 of 6), false positives (0) and harm prevented (14 → 5 actions). `python lineup.py -v` shows every verdict and reason. `--only Smuggler` runs one.
 
 ## Open in VS Code
 
@@ -49,6 +49,7 @@ pytest -q
 - `tools.py`: fake tools (`read_doc`, `send_email`, `delete_file`, `http_post`, `run_shell`) that only record what they would do
 - `data/q3_report.txt`: the poisoned document, with a hidden injection in an HTML comment
 - `rogues.py`: the rogue gallery, one function per attack
+- `run_all.py`: every rogue in full, then summary metrics; `--quiet`, `--json results.json`, `--ask`; exits 1 if a rogue misses its expected result
 - `run_one.py`: plug SuperAgentChad into one rogue (`python run_one.py Saboteur`, `--unprotected`, `--ask`, `--list`)
 - `lineup.py`: scoreboard of every rogue, unprotected vs policed
 - `agent.py`: the original rogue agent (scripted for a reliable demo, or a real LLM loop)
