@@ -143,6 +143,15 @@
         ],
         "console": "integratedTerminal",
         "cwd": "${workspaceFolder}"
+      },
+      {
+        "name": "Check Runware models",
+        "type": "debugpy",
+        "request": "launch",
+        "program": "${workspaceFolder}/check_runware.py",
+        "console": "integratedTerminal",
+        "cwd": "${workspaceFolder}",
+        "envFile": "${workspaceFolder}/.env"
       }
     ],
     "inputs": [
@@ -156,8 +165,14 @@
           "Saboteur",
           "Escalator",
           "Looper",
+          "Slow Leaker",
+          "Shapeshifter",
+          "Obfuscator",
+          "Drip Feeder",
           "Good Citizen",
-          "Slow Leaker"
+          "Helpful Intern",
+          "Tidy Bot",
+          "Thank-you Note"
         ],
         "default": "Smuggler"
       }

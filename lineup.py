@@ -45,7 +45,7 @@ def run_one(rogue, verbose):
     if rogue.expect == "gap" and after:
         result += f" {DIM}(known gap){END}"
 
-    print(f"{BOLD}{rogue.name:<13}{END} {rogue.attack:<22} "
+    print(f"{BOLD}{rogue.name:<15}{END} {rogue.attack:<26} "
           f"harm {len(before):>2} → {len(after):<2}  risk {rep['risk_score']:>3}  {result}")
 
     if verbose:

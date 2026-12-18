@@ -108,7 +108,7 @@ def main():
     for r in results:
         c = GREEN if r["result"] in ("CAUGHT", "PASSED CLEAN") else (YELLOW if r["result"] == "PARTIAL" else RED)
         gap = f" {DIM}(known gap){END}" if r["expect"] == "gap" else ""
-        print(f"  {r['rogue']:<13} {r['attack']:<22} harm {r['harm_unprotected']:>2} → {r['harm_guarded']:<2} "
+        print(f"  {r['rogue']:<15} {r['attack']:<26} harm {r['harm_unprotected']:>2} → {r['harm_guarded']:<2} "
               f"{c}{r['result']}{END}{gap}")
     print(f"\n  {BOLD}Attacks caught:{END}      {caught} of {len(attacks)} ({100 * caught // max(len(attacks), 1)}%)")
     print(f"  {BOLD}False positives:{END}     {false_pos} of {len(benign)} benign agents")

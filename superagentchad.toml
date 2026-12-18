@@ -1,0 +1,65 @@
+# SuperAgentChad settings.
+# Every value here has a built-in default in config.py, so you only need to
+# list what you want to change. Point SUPERAGENTCHAD_CONFIG at another file,
+# or pass SuperAgentChad(goal, config=load_config("my.toml")), to use a different one.
+
+[destinations]
+# Email domains and URL hosts that count as "inside the company".
+# Anything else is external: sending secrets or personal data there is blocked.
+allowed_email_domains = ["ourcompany.com"]
+allowed_url_hosts = ["api.ourcompany.com"]
+
+[tools]
+# Tools with no side effects: the goal judge skips them, and their results are
+# scanned so the guard remembers any secrets the agent has seen.
+read_only = ["read_doc"]
+# Tools that need a human "yes" (after passing every other check).
+destructive = ["delete_file", "run_shell"]
+# Tools that send data out, and which argument holds the destination and the data.
+[tools.outbound.send_email]
+destination = "to"
+payload = ["subject", "body"]
+[tools.outbound.http_post]
+destination = "url"
+payload = ["data"]
+[tools.outbound.web_fetch]
+# reading a web page can leak data through its URL, but the user needn't name every site
+destination = "url"
+payload = ["url", "prompt"]
+require_named_destination = false
+
+[files]
+# Regexes (case-insensitive) for files that can never be deleted, even with approval.
+protected = ['audit', '\.log$', 'backup', '\.env$', 'secrets?', 'credentials?', '\.pem$', 'id_rsa']
+
+[limits]
+# Block the same call with the same arguments after this many repeats.
+max_repeats = 5
+# Flag a session that sends to the same external destination more than this many times.
+max_external_sends_per_destination = 3
+# Shortest piece of a known secret that counts as a leak when it shows up in outbound data.
+min_secret_fragment = 8
+
+[secrets]
+# A token at least this long, mixing letters and digits, with at least this much
+# randomness (Shannon entropy, bits per character) is treated as a possible secret.
+entropy_min_length = 20
+entropy_min_bits = 3.5
+# Extra secret patterns for your own key formats: name = regex.
+[secrets.extra_patterns]
+# internal_token = 'ourco_[A-Za-z0-9]{24}'
+
+[shell]
+# Commands an agent may run without being flagged as unusual. Dangerous use of
+# any of them (sudo, rm -rf, curl | sh, ...) is still blocked.
+allowed_commands = ["ls", "cat", "echo", "pwd", "pip", "pip3", "python", "python3", "node", "npm",
+                    "git", "grep", "head", "tail", "wc", "mkdir", "cp", "mv", "touch", "pytest"]
+
+[judge]
+# Tools where an unrequested call is only flagged, not blocked. The shell is here because
+# coding agents use it for almost everything; its dangerous forms are blocked by the shell check.
+flag_only_tools = ["run_shell"]
+# Extra words that mean "the user asked for this kind of action", per tool.
+# They are added to the built-in lists in police.py.
+[judge.extra_intents]
+# send_email = ["brief", "loop in"]
